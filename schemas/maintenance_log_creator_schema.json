@@ -1,0 +1,137 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Maintenance Log Creator API",
+    "version": "1.0.0",
+    "description": "API for creating structured maintenance logs with ATA codes"
+  },
+  "paths": {
+    "/maintenance-log": {
+      "post": {
+        "summary": "Create maintenance log entry",
+        "description": "Generate a structured maintenance log entry for an aircraft with ATA codes, maintenance type, and work description",
+        "operationId": "createMaintenanceLog",
+        "parameters": [
+          {
+            "name": "aircraft_registration",
+            "in": "query",
+            "description": "Aircraft registration number (e.g., VT-AAF)",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Maintenance log entry created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "date": {
+                      "type": "string",
+                      "description": "Date of maintenance log entry (YYYY-MM-DD)"
+                    },
+                    "timestamp": {
+                      "type": "string",
+                      "description": "ISO 8601 timestamp"
+                    },
+                    "icao_country": {
+                      "type": "string",
+                      "description": "ICAO country derived from registration prefix"
+                    },
+                    "aircraft_registration": {
+                      "type": "string",
+                      "description": "Aircraft registration number"
+                    },
+                    "maintenance_type": {
+                      "type": "string",
+                      "description": "Type of maintenance required",
+                      "enum": [
+                        "No Significant Maintenance",
+                        "Routine",
+                        "Routine - Elevated Monitoring",
+                        "Unscheduled - Maintenance Required",
+                        "Unscheduled - Critical"
+                      ]
+                    },
+                    "ata_codes": {
+                      "type": "string",
+                      "description": "Comma-separated list of ATA/JASC codes"
+                    },
+                    "ata_codes_list": {
+                      "type": "array",
+                      "description": "Array of ATA/JASC codes",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "work_description": {
+                      "type": "string",
+                      "description": "Detailed description of maintenance work required"
+                    },
+                    "current_airport": {
+                      "type": "string",
+                      "description": "Current airport location of aircraft"
+                    },
+                    "airport_tier": {
+                      "type": "string",
+                      "description": "Airport tier (Tier 1, Tier 2, Tier 3)"
+                    },
+                    "component_summary": {
+                      "type": "object",
+                      "description": "Summary of component health status",
+                      "properties": {
+                        "total_components": {
+                          "type": "integer"
+                        },
+                        "critical": {
+                          "type": "integer"
+                        },
+                        "maintenance_required": {
+                          "type": "integer"
+                        },
+                        "elevated": {
+                          "type": "integer"
+                        },
+                        "healthy": {
+                          "type": "integer"
+                        }
+                      }
+                    },
+                    "affected_ata_details": {
+                      "type": "array",
+                      "description": "Detailed information about affected ATA codes",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "jasc_code": {
+                            "type": "string"
+                          },
+                          "jasc_description": {
+                            "type": "string"
+                          },
+                          "status": {
+                            "type": "string"
+                          },
+                          "components": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

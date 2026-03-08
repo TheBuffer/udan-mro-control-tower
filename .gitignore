@@ -1,0 +1,196 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+.venv/
+venv/
+ENV/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+*.cover
+.hypothesis/
+
+# Node / NPM
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+dashboard/node_modules/
+dashboard/dist/
+dashboard/build/
+dashboard/.vite/
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+dashboard/.env
+dashboard/.env.local
+
+# AWS
+.aws-sam/
+cdk.out/
+*.zip
+lambda-layers/
+lambda_layer.zip
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+notebooks/.ipynb_checkpoints/
+notebooks2/.ipynb_checkpoints/
+
+# Data files (large datasets)
+CMAPSSData/
+*.csv
+*.txt
+data/train_*.txt
+data/test_*.txt
+data/RUL_*.txt
+
+# ML Models
+models/*.pkl
+models/*.joblib
+*.h5
+*.pb
+
+# Logs
+*.log
+logs/
+*.out
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Temporary files
+*.tmp
+*.temp
+temp/
+tmp/
+
+# CDK
+cdk.context.json
+
+# Sensitive information
+credentials.json
+config.json
+secrets.json
+
+# Build artifacts
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Test coverage
+.coverage
+coverage/
+*.cover
+
+# Documentation builds
+docs/_build/
+site/
+
+# Backup files
+*.bak
+*.backup
+*~
+
+# Package files
+*.tar.gz
+*.zip
+*.rar
+
+# Lambda deployment packages
+lambda_function.zip
+deployment_package.zip
+
+# Local development
+.local/
+local/
+
+# Windows
+desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.AppleDouble
+.LSOverride
+Icon
+._*
+
+# Linux
+*~
+.directory
+.Trash-*
+
+# Ignore large data files
+*.parquet
+*.feather
+*.hdf5
+
+# Ignore AWS credentials
+.aws/
+aws-credentials.json
+
+# Ignore deployment artifacts
+deployment/
+deployments/
+
+# Ignore test outputs
+test-output/
+test_results/
+
+# Ignore cache
+.cache/
+*.cache
+
+# Ignore compiled Python
+*.pyc
+__pycache__/
+
+# Ignore Jupyter notebook outputs
+*.ipynb_checkpoints
+
+# Ignore specific large files
+AI\ for\ Bharat\ Hackathon\ —\ AWS\ Credits\ &\ Cost\ Management\ Guide.docx
+AWS_Architecture.png
+
+# Keep important documentation
+!README.md
+!LICENSE
+!docs/
+!*.md

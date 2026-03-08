@@ -1,0 +1,15 @@
+# Dockerfile for Degradation Prediction Lambda (Container Image)
+
+FROM public.ecr.aws/lambda/python:3.11
+
+# Copy requirements
+COPY requirements_degradation.txt .
+
+# Install Python dependencies using pre-built wheels
+RUN pip install --no-cache-dir --only-binary=:all: -r requirements_degradation.txt
+
+# Copy Lambda function code
+COPY src/lambdas/degradation_prediction.py ${LAMBDA_TASK_ROOT}/
+
+# Set the CMD to your handler
+CMD ["degradation_prediction.lambda_handler"]

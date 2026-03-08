@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Maintenance Log API</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background: #0ea5e9;
+            color: white;
+            border: none;
+            border-radius: 4px;
+        }
+        button:hover {
+            background: #0284c7;
+        }
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f0f9ff;
+            border: 1px solid #0ea5e9;
+            border-radius: 4px;
+            white-space: pre-wrap;
+            font-family: monospace;
+        }
+        .success {
+            background: #d1fae5;
+            border-color: #10b981;
+        }
+        .error {
+            background: #fee2e2;
+            border-color: #ef4444;
+        }
+        a {
+            color: #0ea5e9;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <h1>Test Maintenance Log API</h1>
+    <p>This tests the maintenance log API directly without the dashboard.</p>
+    
+    <label for="aircraft">Aircraft Registration:</label>
+    <input type="text" id="aircraft" value="VT-HKC" style="padding: 8px; margin: 10px 0; width: 200px;">
+    
+    <br><br>
+    <button onclick="testAPI()">Generate Maintenance Log</button>
+    
+    <div id="result"></div>
+    
+    <script>
+        async function testAPI() {
+            const aircraft = document.getElementById('aircraft').value;
+            const resultDiv = document.getElementById('result');
+            
+            resultDiv.textContent = 'Loading...';
+            resultDiv.className = '';
+            
+            try {
+                const response = await fetch('https://4o9k9lhtw0.execute-api.us-east-1.amazonaws.com/prod/maintenance-log', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        aircraft_registration: aircraft
+                    })
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                
+                const data = await response.json();
+                
+                console.log('Full response:', data);
+                console.log('document_url:', data.document_url);
+                console.log('document_url type:', typeof data.document_url);
+                console.log('Response keys:', Object.keys(data));
+                
+                let html = '<div class="success">';
+                html += '<h3>✓ Success!</h3>';
+                html += '<p><strong>Response received:</strong></p>';
+                html += '<pre>' + JSON.stringify(data, null, 2) + '</pre>';
+                
+                if (data.document_url) {
+                    html += '<hr>';
+                    html += '<p><strong>Document URL found:</strong></p>';
+                    html += '<p><a href="' + data.document_url + '" target="_blank">' + data.document_url + '</a></p>';
+                    html += '<button onclick="window.open(\'' + data.document_url + '\', \'_blank\')">Open Maintenance Log</button>';
+                } else {
+                    html += '<hr>';
+                    html += '<p style="color: red;"><strong>⚠ No document_url in response!</strong></p>';
+                    html += '<p>Available fields: ' + Object.keys(data).join(', ') + '</p>';
+                }
+                
+                html += '</div>';
+                resultDiv.innerHTML = html;
+                
+            } catch (error) {
+                console.error('Error:', error);
+                resultDiv.innerHTML = '<div class="error"><h3>✗ Error</h3><p>' + error.message + '</p></div>';
+            }
+        }
+    </script>
+</body>
+</html>

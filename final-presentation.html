@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UDAN MRO Control Tower - AI for Bharat Hackathon 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: white;
+            color: #333;
+            overflow: hidden;
+        }
+        
+        .slide-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+        }
+        
+        .slide {
+            min-width: 100vw;
+            height: 100vh;
+            scroll-snap-align: start;
+            display: flex;
+            flex-direction: column;
+            padding: 60px 80px;
+            position: relative;
+            background: white;
+            border-right: 1px solid #e0e0e0;
+        }
+        
+        .slide-header {
+            border-bottom: 3px solid #FF9900;
+            padding-bottom: 20px;
+            margin-bottom: 40px;
+        }
+        
+        h1 {
+            font-size: 48px;
+            color: #232F3E;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            font-size: 42px;
+            color: #232F3E;
+            margin-bottom: 30px;
+        }
+        
+        h3 {
+            font-size: 28px;
+            color: #FF9900;
+            margin-bottom: 15px;
+        }
+        
+        p, li {
+            font-size: 20px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        ul {
+            margin-left: 30px;
+        }
+        
+        .subtitle {
+            font-size: 24px;
+            color: #666;
+            margin-top: 10px;
+        }
+        
+        .slide-number {
+            position: absolute;
+            bottom: 30px;
+            right: 80px;
+            font-size: 18px;
+            color: #999;
+        }
+        
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+        }
+        
+        .nav-btn {
+            padding: 12px 24px;
+            background: #232F3E;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+        
+        .nav-btn:hover {
+            background: #FF9900;
+        }
+        
+        .nav-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .title-slide {
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .title-slide h1 {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+        
+        .architecture-diagram {
+            background: #f9f9f9;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 30px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+            line-height: 1.8;
+            overflow-x: auto;
+        }
+        
+        .feature-box {
+            background: #f9f9f9;
+            border-left: 4px solid #FF9900;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        
+        .feature-box h4 {
+            color: #232F3E;
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+        
+        .screenshot-placeholder {
+            background: #f0f0f0;
+            border: 2px dashed #ccc;
+            border-radius: 8px;
+            padding: 60px;
+            text-align: center;
+            color: #999;
+            font-size: 18px;
+            margin: 20px 0;
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 20px 0;
+        }
+        
+        .highlight {
+            color: #FF9900;
+            font-weight: 600;
+        }
+        
+        .aws-logo {
+            color: #FF9900;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container" id="slideContainer">
+        
+        <!-- Slide 1: Title -->
+        <div class="slide title-slide">
+            <h1>UDAN MRO Control Tower</h1>
+            <p class="subtitle">AI-Powered Predictive Maintenance Platform</p>
+            <p class="subtitle" style="margin-top: 30px;">AI for Bharat Hackathon 2026</p>
+            <p style="margin-top: 50px; font-size: 22px; color: #666;">Built on <span class="aws-logo">AWS</span> with Amazon Bedrock</p>
+            <div class="slide-number">1</div>
+        </div>
+
+        <!-- Slide 2: Project Intent -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>Project Intent</h2>
+            </div>
+            <div style="font-size: 22px; line-height: 1.8;">
+                <p style="margin-bottom: 30px;">
+                    The <span class="highlight">UDAN MRO Control Tower</span> is an AWS-native, AI-powered decision-support platform designed to:
+                </p>
+                <ul style="margin-left: 40px;">
+                    <li style="margin-bottom: 20px;"><strong>Reduce Aircraft on Ground (AOG) events</strong> for India's regional connectivity operations</li>
+                    <li style="margin-bottom: 20px;"><strong>Improve maintenance turnaround times</strong> at Tier-2 and Tier-3 airports</li>
+                    <li style="margin-bottom: 20px;"><strong>Enable predictive maintenance</strong> using NASA C-MAPSS health datasets and ML-based RUL predictions</li>
+                    <li style="margin-bottom: 20px;"><strong>Provide natural language AI copilot</strong> for maintenance queries and dispatch recommendations</li>
+                </ul>
+            </div>
+            <div class="slide-number">2</div>
+        </div>
+
+        <!-- Slide 3: AWS Architecture -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>AWS Architecture</h2>
+            </div>
+            <div class="architecture-diagram">
+┌─────────────────────────────────────────────────────────────────────┐
+│                    LAYER 1: DATA INGESTION                          │
+├─────────────────────────────────────────────────────────────────────┤
+│  • Flight Data Ingestion (Lambda)                                   │
+│  • Aircraft Health Data Loader (Lambda)                             │
+│  • Raw Data Lake (S3 - ap-south-1): 421 health JSON files          │
+│  • Curated Data Store (DynamoDB - us-east-1)                       │
+└─────────────────────────────────────────────────────────────────────┘
+                                    ↓
+┌─────────────────────────────────────────────────────────────────────┐
+│                   LAYER 2: AI & ANALYTICS                           │
+├─────────────────────────────────────────────────────────────────────┤
+│  • Degradation Prediction (Lambda): RUL & degradation scoring       │
+│  • Component Diagnosis Engine (Lambda): ATA code mapping            │
+│  • Risk Scoring Engine (Lambda): 0-100 risk scores                 │
+│  • DynamoDB Tables: Predictions, Risk Scores, Health Records        │
+└─────────────────────────────────────────────────────────────────────┘
+                                    ↓
+┌─────────────────────────────────────────────────────────────────────┐
+│              LAYER 3: AGENTIC AI (Amazon Bedrock)                   │
+├─────────────────────────────────────────────────────────────────────┤
+│  • Bedrock Agent (Amazon Nova Premier v1)                           │
+│  • Action Group 1: MaintenanceLogCreator (Lambda)                   │
+│  • Action Group 2: DispatchAdvisor (Lambda)                         │
+└─────────────────────────────────────────────────────────────────────┘
+                                    ↓
+┌─────────────────────────────────────────────────────────────────────┐
+│                LAYER 4: KNOWLEDGE & RAG (Future)                    │
+├─────────────────────────────────────────────────────────────────────┤
+│  • Maintenance Knowledge Base (S3)                                  │
+│  • Vector Store (OpenSearch Serverless)                             │
+│  • RAG Pipeline (Lambda + Bedrock Embeddings)                       │
+└─────────────────────────────────────────────────────────────────────┘
+                                    ↓
+┌─────────────────────────────────────────────────────────────────────┐
+│            LAYER 5: APPLICATION & VISUALIZATION                     │
+├─────────────────────────────────────────────────────────────────────┤
+│  • Dashboard API (API Gateway + Lambda)                             │
+│  • React Dashboard (S3 + CloudFront deployment)                     │
+│  • Real-time Fleet Monitoring & AI Chat Interface                   │
+└─────────────────────────────────────────────────────────────────────┘
+            </div>
+            <div class="slide-number">3</div>
+        </div>
+
+        <!-- Slide 4: Bedrock Agent Overview -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>Amazon Bedrock Agentic AI</h2>
+            </div>
+            <div style="font-size: 22px;">
+                <p style="margin-bottom: 30px;">
+                    Natural language AI copilot powered by <span class="highlight">Amazon Bedrock Agent</span> with <span class="highlight">Amazon Nova Premier v1</span> model.
+                </p>
+                
+                <div class="feature-box">
+                    <h4>🤖 Agent Configuration</h4>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>Agent ID: KFWN3LVSAI (us-east-1)</li>
+                        <li>Foundation Model: Amazon Nova Premier v1</li>
+                        <li>2 Active Action Groups with Lambda integration</li>
+                        <li>Tool invocation with reasoning and citations</li>
+                    </ul>
+                </div>
+
+                <div class="feature-box">
+                    <h4>💡 Key Capabilities</h4>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>Query aircraft maintenance status and risk scores</li>
+                        <li>Generate structured maintenance logs with ATA codes</li>
+                        <li>Provide dispatch recommendations based on RUL predictions</li>
+                        <li>Explain AI decisions with complete reasoning chains</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="slide-number">4</div>
+        </div>
+
+        <!-- Slide 5: Action Group 1 - MaintenanceLogCreator -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>Bedrock Action Group 1</h2>
+                <h3>MaintenanceLogCreator</h3>
+            </div>
+            
+            <div class="feature-box">
+                <h4>📋 Purpose</h4>
+                <p>Creates structured maintenance logs with ATA codes from component diagnosis engine</p>
+            </div>
+
+            <div class="feature-box">
+                <h4>🔧 Technical Implementation</h4>
+                <ul style="margin-left: 20px;">
+                    <li>Lambda Function: <code>CopilotMaintenanceLogCreator</code></li>
+                    <li>Invokes ComponentDiagnosisEngine for sensor analysis</li>
+                    <li>Maps affected components to ATA/JASC codes (7220-7250)</li>
+                    <li>Determines maintenance type: Critical, Required, Elevated, Routine</li>
+                    <li>Generates detailed work descriptions with airport tier info</li>
+                </ul>
+            </div>
+
+            <div class="feature-box">
+                <h4>💬 Sample Queries</h4>
+                <ul style="margin-left: 20px;">
+                    <li>"Create a maintenance log for VT-AAF"</li>
+                    <li>"What maintenance is needed for VT-HKC?"</li>
+                    <li>"Generate maintenance report for VT-OZP"</li>
+                </ul>
+            </div>
+            
+            <div class="slide-number">5</div>
+        </div>
+
+        <!-- Slide 6: Action Group 2 - DispatchAdvisor -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>Bedrock Action Group 2</h2>
+                <h3>DispatchAdvisor</h3>
+            </div>
+            
+            <div class="feature-box">
+                <h4>✈️ Purpose</h4>
+                <p>Provides dispatch recommendations based on aircraft risk scores and RUL predictions</p>
+            </div>
+
+            <div class="feature-box">
+                <h4>🔧 Technical Implementation</h4>
+                <ul style="margin-left: 20px;">
+                    <li>Lambda Function: <code>CopilotDispatchAdvisor</code></li>
+                    <li>Queries risk scores from UdanMRO-RiskScores table</li>
+                    <li>Retrieves RUL predictions from DegradationPredictions table</li>
+                    <li>Considers destination airport MRO capabilities</li>
+                    <li>Returns: DISPATCH, DISPATCH_WITH_MONITORING, or NO_DISPATCH</li>
+                </ul>
+            </div>
+
+            <div class="feature-box">
+                <h4>💬 Sample Queries</h4>
+                <ul style="margin-left: 20px;">
+                    <li>"Can I dispatch VT-AAF to Delhi?"</li>
+                    <li>"Is VT-HKC safe to fly to Mumbai?"</li>
+                    <li>"Should I dispatch VT-OZP to Bangalore?"</li>
+                </ul>
+            </div>
+            
+            <div class="slide-number">6</div>
+        </div>
+
+        <!-- Slide 7: Bedrock Data Pipeline -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>Complete Bedrock Data Pipeline</h2>
+            </div>
+            
+            <div style="font-size: 20px;">
+                <p style="margin-bottom: 25px;">End-to-end data flow from S3 cache to Bedrock Agent responses:</p>
+                
+                <div class="architecture-diagram" style="font-size: 15px;">
+┌──────────────────────────────────────────────────────────────┐
+│ 1. S3 Cache (ap-south-1)                                     │
+│    • 421 aircraft health JSON files (NASA C-MAPSS data)      │
+└──────────────────────────────────────────────────────────────┘
+                            ↓
+┌──────────────────────────────────────────────────────────────┐
+│ 2. FlightDataIngestion Lambda                                │
+│    • Maps engines to aircraft                                │
+│    • Creates health records in DynamoDB                      │
+│    • 23 aircraft with complete health data                   │
+└──────────────────────────────────────────────────────────────┘
+                            ↓
+┌──────────────────────────────────────────────────────────────┐
+│ 3. DegradationPrediction Lambda                              │
+│    • Calculates degradation scores from CMAPSS ground truth  │
+│    • Generates RUL (Remaining Useful Life) predictions       │
+│    • Stores in DegradationPredictions table                  │
+└──────────────────────────────────────────────────────────────┘
+                            ↓
+┌──────────────────────────────────────────────────────────────┐
+│ 4. ComponentDiagnosisEngine Lambda                           │
+│    • Analyzes sensor deviations                              │
+│    • Identifies affected components (Fan, HPC, HPT, LPT)     │
+│    • Maps to ATA/JASC codes (7220, 7230, 7240, 7250)        │
+└──────────────────────────────────────────────────────────────┘
+                            ↓
+┌──────────────────────────────────────────────────────────────┐
+│ 5. Bedrock Agent Action Groups                               │
+│    • MaintenanceLogCreator: Structured maintenance logs      │
+│    • DispatchAdvisor: Risk-based dispatch recommendations    │
+└──────────────────────────────────────────────────────────────┘
+                </div>
+            </div>
+            <div class="slide-number">7</div>
+        </div>
+
+        <!-- Slide 8: Dashboard Overview -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>Dashboard: Overview</h2>
+            </div>
+            
+            <div style="font-size: 22px;">
+                <p style="margin-bottom: 25px;">
+                    React-based web dashboard providing real-time fleet visibility and AI-powered insights.
+                </p>
+                
+                <div class="feature-box">
+                    <h4>🛠️ Technology Stack</h4>
+                    <ul style="margin-left: 20px;">
+                        <li>React + TypeScript + Vite</li>
+                        <li>Leaflet.js for interactive maps</li>
+                        <li>REST API integration via API Gateway</li>
+                        <li>Deployment: AWS S3 + CloudFront</li>
+                    </ul>
+                </div>
+
+                <div class="feature-box">
+                    <h4>📊 Key Features</h4>
+                    <ul style="margin-left: 20px;">
+                        <li>Fleet Overview with real-time statistics</li>
+                        <li>Interactive India map with airport and aircraft markers</li>
+                        <li>Airport detail modals with aircraft lists</li>
+                        <li>Aircraft detail modals with maintenance log generation</li>
+                        <li>AI Copilot chat interface</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="slide-number">8</div>
+        </div>
+
+        <!-- Slide 9: Dashboard - Fleet Overview -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>Dashboard Feature 1</h2>
+                <h3>Fleet Overview</h3>
+            </div>
+            
+            <div class="feature-box">
+                <h4>📈 Real-Time Statistics</h4>
+                <ul style="margin-left: 20px;">
+                    <li>Total aircraft in fleet</li>
+                    <li>High-risk aircraft count (risk score ≥ 70)</li>
+                    <li>Maintenance due count (RUL < 100 cycles)</li>
+                    <li>Total airports across India</li>
+                </ul>
+            </div>
+
+            <div class="feature-box">
+                <h4>🎯 Aircraft Table View</h4>
+                <ul style="margin-left: 20px;">
+                    <li>Sortable columns: Registration, Airport, Risk Score, RUL, Degradation</li>
+                    <li>Color-coded status badges (Operational, Moderate, High Risk, Critical)</li>
+                    <li>Click to view detailed aircraft information</li>
+                    <li>Live data from DynamoDB via API Gateway</li>
+                </ul>
+            </div>
+
+            <div class="screenshot-placeholder">
+                📸 Screenshot: Fleet Overview Table
+                <br/>
+                (Summary cards + sortable aircraft table)
+            </div>
+            
+            <div class="slide-number">9</div>
+        </div>
+
+        <!-- Slide 10: Dashboard - India Map -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>Dashboard Feature 2</h2>
+                <h3>Interactive India Map</h3>
+            </div>
+            
+            <div class="feature-box">
+                <h4>🗺️ Airport Markers</h4>
+                <ul style="margin-left: 20px;">
+                    <li>21 airports across India with UDAN connectivity</li>
+                    <li>Color-coded by tier: Tier 1 (blue), Tier 2 (green), Tier 3 (orange)</li>
+                    <li>Popup shows: Airport name, ICAO/IATA codes, tier, MRO capabilities</li>
+                    <li>Click to open detailed airport modal</li>
+                </ul>
+            </div>
+
+            <div class="feature-box">
+                <h4>✈️ Aircraft Markers</h4>
+                <ul style="margin-left: 20px;">
+                    <li>Single aircraft marker per airport (if aircraft present)</li>
+                    <li>Color-coded: Green (all operational), Red (maintenance needed)</li>
+                    <li>Shows aircraft count and high-risk warnings</li>
+                    <li>Click to view all aircraft at that location</li>
+                </ul>
+            </div>
+
+            <div class="screenshot-placeholder">
+                📸 Screenshot: Interactive India Map
+                <br/>
+                (Map with airport markers and aircraft symbols)
+            </div>
+            
+            <div class="slide-number">10</div>
+        </div>
+
+        <!-- Slide 11: Dashboard - Airport Detail Modal -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>Dashboard Feature 3</h2>
+                <h3>Airport Detail Modal</h3>
+            </div>
+            
+            <div class="feature-box">
+                <h4>🏢 Airport Information</h4>
+                <ul style="margin-left: 20px;">
+                    <li>Airport name, city, state, ICAO/IATA codes</li>
+                    <li>Tier classification (1, 2, or 3)</li>
+                    <li>MRO facility availability</li>
+                    <li>MRO capabilities: Line maintenance, Heavy maintenance, Avionics, Engine shop</li>
+                </ul>
+            </div>
+
+            <div class="feature-box">
+                <h4>✈️ Aircraft List at Location</h4>
+                <ul style="margin-left: 20px;">
+                    <li>All aircraft currently stationed at the airport</li>
+                    <li>Each aircraft card shows: Registration, status badge, risk score, RUL cycles, total cycles, degradation %</li>
+                    <li>"Generate Maintenance Log" button for each aircraft</li>
+                    <li>"View Log" button appears after generation (opens S3 URL)</li>
+                </ul>
+            </div>
+
+            <div class="screenshot-placeholder">
+                📸 Screenshot: Airport Detail Modal
+                <br/>
+                (Airport info + aircraft list with maintenance log buttons)
+            </div>
+            
+            <div class="slide-number">11</div>
+        </div>
+
+        <!-- Slide 12: Dashboard - Aircraft Detail Modal -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>Dashboard Feature 4</h2>
+                <h3>Aircraft Detail Modal</h3>
+            </div>
+            
+            <div class="feature-box">
+                <h4>🔍 Detailed Aircraft Information</h4>
+                <ul style="margin-left: 20px;">
+                    <li>Aircraft registration and current location</li>
+                    <li>Risk score with color-coded status badge</li>
+                    <li>Remaining Useful Life (RUL) in cycles</li>
+                    <li>Total flight cycles accumulated</li>
+                    <li>Degradation percentage (0-100%)</li>
+                    <li>Maintenance warning indicators</li>
+                </ul>
+            </div>
+
+            <div class="feature-box">
+                <h4>📋 Maintenance Log Generation</h4>
+                <ul style="margin-left: 20px;">
+                    <li>One-click maintenance log generation via API</li>
+                    <li>Calls backend Lambda: <code>dashboard_maintenance_log_api.py</code></li>
+                    <li>Generates PDF stored in S3 with public HTTPS URL</li>
+                    <li>Opens log in new tab automatically</li>
+                </ul>
+            </div>
+
+            <div class="screenshot-placeholder">
+                📸 Screenshot: Aircraft Detail Modal
+                <br/>
+                (Aircraft metrics + maintenance log generation)
+            </div>
+            
+            <div class="slide-number">12</div>
+        </div>
+
+        <!-- Slide 13: Dashboard - AI Copilot Chat -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>Dashboard Feature 5</h2>
+                <h3>AI Copilot Chat Interface</h3>
+            </div>
+            
+            <div class="feature-box">
+                <h4>💬 Natural Language Interaction</h4>
+                <ul style="margin-left: 20px;">
+                    <li>Direct integration with Amazon Bedrock Agent</li>
+                    <li>Real-time chat interface with streaming responses</li>
+                    <li>Maintains conversation context across queries</li>
+                    <li>Displays agent reasoning and tool invocations</li>
+                </ul>
+            </div>
+
+            <div class="feature-box">
+                <h4>🎯 Use Cases</h4>
+                <ul style="margin-left: 20px;">
+                    <li>Query aircraft status: "What's the risk score for VT-AAF?"</li>
+                    <li>Get dispatch advice: "Can I fly VT-HKC to Guwahati?"</li>
+                    <li>Generate maintenance logs: "Create maintenance report for VT-OZP"</li>
+                    <li>Understand predictions: "Why is VT-PCF flagged as high risk?"</li>
+                </ul>
+            </div>
+
+            <div class="screenshot-placeholder">
+                📸 Screenshot: AI Copilot Chat
+                <br/>
+                (Chat interface with sample conversation)
+            </div>
+            
+            <div class="slide-number">13</div>
+        </div>
+
+        <!-- Slide 14: Technical Highlights -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>Technical Highlights</h2>
+            </div>
+            
+            <div class="two-column">
+                <div>
+                    <div class="feature-box">
+                        <h4>☁️ AWS Services Used</h4>
+                        <ul style="margin-left: 20px; font-size: 18px;">
+                            <li>Amazon Bedrock (Nova Premier)</li>
+                            <li>AWS Lambda (7 functions)</li>
+                            <li>Amazon DynamoDB (8 tables)</li>
+                            <li>Amazon S3 (data lake)</li>
+                            <li>API Gateway (REST API)</li>
+                            <li>CloudWatch (monitoring)</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-box">
+                        <h4>🔒 Security & Compliance</h4>
+                        <ul style="margin-left: 20px; font-size: 18px;">
+                            <li>IAM least-privilege access</li>
+                            <li>S3 bucket policies for public logs</li>
+                            <li>CORS-enabled API Gateway</li>
+                            <li>Audit trails in CloudWatch</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="feature-box">
+                        <h4>📊 Data Scale</h4>
+                        <ul style="margin-left: 20px; font-size: 18px;">
+                            <li>421 aircraft health files (S3)</li>
+                            <li>23 active aircraft with predictions</li>
+                            <li>21 airports across India</li>
+                            <li>38 aircraft-engine mappings</li>
+                            <li>206 flight operations records</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-box">
+                        <h4>🚀 Deployment</h4>
+                        <ul style="margin-left: 20px; font-size: 18px;">
+                            <li>Multi-region: us-east-1, ap-south-1</li>
+                            <li>Container-based Lambda deployment</li>
+                            <li>Automated deployment scripts</li>
+                            <li>Clean deployment pipeline</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="slide-number">14</div>
+        </div>
+
+        <!-- Slide 15: Key Achievements -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>Key Achievements</h2>
+            </div>
+            
+            <div style="font-size: 22px;">
+                <div class="feature-box">
+                    <h4>🤖 Agentic AI Implementation</h4>
+                    <ul style="margin-left: 20px;">
+                        <li>Fully functional Bedrock Agent with 2 action groups</li>
+                        <li>Complete data pipeline from S3 to agent responses</li>
+                        <li>Component-level diagnosis with ATA code mapping</li>
+                        <li>Risk-based dispatch recommendations</li>
+                    </ul>
+                </div>
+
+                <div class="feature-box">
+                    <h4>📊 Dashboard & Visualization</h4>
+                    <ul style="margin-left: 20px;">
+                        <li>Interactive map with 21 airports and aircraft markers</li>
+                        <li>Real-time fleet monitoring with live API integration</li>
+                        <li>One-click maintenance log generation with S3 storage</li>
+                        <li>AI chat interface integrated with Bedrock Agent</li>
+                    </ul>
+                </div>
+
+                <div class="feature-box">
+                    <h4>🎯 Predictive Maintenance</h4>
+                    <ul style="margin-left: 20px;">
+                        <li>CMAPSS ground truth RUL predictions (not synthetic)</li>
+                        <li>Degradation scoring based on actual sensor data</li>
+                        <li>Component-level health analysis (Fan, HPC, HPT, LPT)</li>
+                        <li>Risk scoring for dispatch decision support</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="slide-number">15</div>
+        </div>
+
+        <!-- Slide 16: Thank You -->
+        <div class="slide title-slide">
+            <h1>Thank You</h1>
+            <p class="subtitle" style="margin-top: 30px;">UDAN MRO Control Tower</p>
+            <p style="margin-top: 20px; font-size: 22px; color: #666;">
+                AI-Powered Predictive Maintenance for Regional Aviation
+            </p>
+            
+            <div style="margin-top: 80px; font-size: 20px; color: #666;">
+                <p>Built with:</p>
+                <p style="margin-top: 15px;">
+                    <span class="aws-logo" style="font-size: 24px;">Amazon Bedrock</span> • 
+                    <span style="color: #232F3E;">AWS Lambda</span> • 
+                    <span style="color: #232F3E;">DynamoDB</span> • 
+                    <span style="color: #232F3E;">S3</span> • 
+                    <span style="color: #232F3E;">API Gateway</span>
+                </p>
+            </div>
+
+            <div style="margin-top: 60px; font-size: 18px; color: #999;">
+                <p>AI for Bharat Hackathon 2026</p>
+            </div>
+            
+            <div class="slide-number">16</div>
+        </div>
+
+    </div>
+
+    <!-- Navigation Controls -->
+    <div class="navigation">
+        <button class="nav-btn" id="prevBtn" onclick="navigate(-1)">← Previous</button>
+        <span id="slideIndicator" style="padding: 12px 20px; color: #666;">1 / 16</span>
+        <button class="nav-btn" id="nextBtn" onclick="navigate(1)">Next →</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const totalSlides = 16;
+        const container = document.getElementById('slideContainer');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const indicator = document.getElementById('slideIndicator');
+
+        function navigate(direction) {
+            currentSlide += direction;
+            
+            if (currentSlide < 0) currentSlide = 0;
+            if (currentSlide >= totalSlides) currentSlide = totalSlides - 1;
+            
+            container.scrollTo({
+                left: currentSlide * window.innerWidth,
+                behavior: 'smooth'
+            });
+            
+            updateNavigation();
+        }
+
+        function updateNavigation() {
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide === totalSlides - 1;
+            indicator.textContent = `${currentSlide + 1} / ${totalSlides}`;
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') navigate(-1);
+            if (e.key === 'ArrowRight') navigate(1);
+        });
+
+        // Update on scroll
+        container.addEventListener('scroll', () => {
+            currentSlide = Math.round(container.scrollLeft / window.innerWidth);
+            updateNavigation();
+        });
+
+        // Initialize
+        updateNavigation();
+    </script>
+</body>
+</html>

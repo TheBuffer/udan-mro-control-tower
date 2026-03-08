@@ -1,0 +1,103 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Component Diagnosis API",
+    "version": "1.0.0",
+    "description": "API for analyzing aircraft component health with ATA code mapping"
+  },
+  "paths": {
+    "/component-diagnosis": {
+      "post": {
+        "summary": "Run component-level diagnosis",
+        "description": "Analyzes 11 critical sensors and identifies affected components with ATA/JASC codes (7220-Fan, 7230-HPC, 7240-Combustor, 7250-Turbine)",
+        "operationId": "runComponentDiagnosis",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "aircraft_registration": {
+                    "type": "string",
+                    "description": "Aircraft registration number (e.g., VT-AAF)"
+                  }
+                },
+                "required": ["aircraft_registration"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Component diagnosis completed successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "aircraft_registration": {
+                      "type": "string"
+                    },
+                    "analysis_timestamp": {
+                      "type": "string"
+                    },
+                    "affected_ata_codes": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "jasc_code": {
+                            "type": "string"
+                          },
+                          "jasc_description": {
+                            "type": "string"
+                          },
+                          "component_name": {
+                            "type": "string"
+                          },
+                          "status": {
+                            "type": "string"
+                          },
+                          "deviation_percentage": {
+                            "type": "number"
+                          }
+                        }
+                      }
+                    },
+                    "summary": {
+                      "type": "object",
+                      "properties": {
+                        "total_components": {
+                          "type": "integer"
+                        },
+                        "critical_components": {
+                          "type": "integer"
+                        },
+                        "maintenance_required": {
+                          "type": "integer"
+                        },
+                        "elevated_components": {
+                          "type": "integer"
+                        },
+                        "healthy_components": {
+                          "type": "integer"
+                        }
+                      }
+                    },
+                    "maintenance_recommendations": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

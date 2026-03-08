@@ -1,0 +1,49 @@
+﻿{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Dispatch Advisor API",
+    "version": "1.0.0",
+    "description": "Generate dispatch recommendations"
+  },
+  "paths": {
+    "/dispatch-advisor": {
+      "post": {
+        "summary": "Get dispatch recommendation",
+        "description": "Generate dispatch recommendation based on aircraft risk and destination capabilities",
+        "operationId": "getDispatchRecommendation",
+        "parameters": [
+          {
+            "name": "aircraft_registration",
+            "in": "query",
+            "description": "Aircraft registration number",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "destination_airport",
+            "in": "query",
+            "description": "Destination airport code (e.g., DEL, BOM)",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

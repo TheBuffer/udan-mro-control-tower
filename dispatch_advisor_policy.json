@@ -1,0 +1,16 @@
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Action": [
+                "dynamodb:Query",
+                "dynamodb:GetItem"
+            ],
+            "Resource": [
+                "arn:aws:dynamodb:us-east-1:130854680303:table/UdanMRO-RiskScores",
+                "arn:aws:dynamodb:us-east-1:130854680303:table/DegradationPredictions"
+            ]
+        }
+    ]
+}

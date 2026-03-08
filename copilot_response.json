@@ -1,0 +1,1 @@
+{"messageVersion": "1.0", "response": {"actionGroup": "test", "apiPath": "/aircraft-status", "httpMethod": "GET", "httpStatusCode": 500, "responseBody": {"application/json": {"body": "{\"error\": \"Internal server error\"}"}}}}

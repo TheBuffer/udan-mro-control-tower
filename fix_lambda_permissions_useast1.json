@@ -1,0 +1,22 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:GetItem",
+        "dynamodb:Query",
+        "dynamodb:Scan",
+        "dynamodb:BatchGetItem"
+      ],
+      "Resource": [
+        "arn:aws:dynamodb:ap-south-1:130854680303:table/UdanMroDataStack-RiskScoresTableCFA92C86-1JVKOBRLNLCJ5",
+        "arn:aws:dynamodb:ap-south-1:130854680303:table/UdanMroDataStack-PredictionsTable49E6614E-OR62VON7DXYY",
+        "arn:aws:dynamodb:ap-south-1:130854680303:table/UdanMroDataStack-AircraftHealthTable9F1F1BF2-1H0IR6WO7H3L4",
+        "arn:aws:dynamodb:ap-south-1:130854680303:table/UdanMroDataStack-RiskScoresTableCFA92C86-1JVKOBRLNLCJ5/index/*",
+        "arn:aws:dynamodb:ap-south-1:130854680303:table/UdanMroDataStack-PredictionsTable49E6614E-OR62VON7DXYY/index/*",
+        "arn:aws:dynamodb:ap-south-1:130854680303:table/UdanMroDataStack-AircraftHealthTable9F1F1BF2-1H0IR6WO7H3L4/index/*"
+      ]
+    }
+  ]
+}

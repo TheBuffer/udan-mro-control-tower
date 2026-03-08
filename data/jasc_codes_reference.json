@@ -1,0 +1,173 @@
+{
+  "jasc_codes": {
+    "7200": {
+      "code": "7200",
+      "description": "ENGINE (TURBINE/TURBOPROP)",
+      "category": "ENGINE",
+      "subcategory": "GENERAL"
+    },
+    "7210": {
+      "code": "7210",
+      "description": "TURBINE ENGINE REDUCTION GEAR",
+      "category": "ENGINE",
+      "subcategory": "REDUCTION_GEAR"
+    },
+    "7220": {
+      "code": "7220",
+      "description": "TURBINE ENGINE AIR INLET SECTION",
+      "category": "ENGINE",
+      "subcategory": "AIR_INLET"
+    },
+    "7230": {
+      "code": "7230",
+      "description": "TURBINE ENGINE COMPRESSOR SECTION",
+      "category": "ENGINE",
+      "subcategory": "COMPRESSOR"
+    },
+    "7240": {
+      "code": "7240",
+      "description": "TURBINE ENGINE COMBUSTION SECTION",
+      "category": "ENGINE",
+      "subcategory": "COMBUSTION"
+    },
+    "7250": {
+      "code": "7250",
+      "description": "TURBINE SECTION",
+      "category": "ENGINE",
+      "subcategory": "TURBINE"
+    },
+    "7260": {
+      "code": "7260",
+      "description": "TURBINE ENGINE ACCESSORY DRIVE",
+      "category": "ENGINE",
+      "subcategory": "ACCESSORY_DRIVE"
+    },
+    "7261": {
+      "code": "7261",
+      "description": "TURBINE ENGINE OIL SYSTEM",
+      "category": "ENGINE",
+      "subcategory": "OIL_SYSTEM"
+    },
+    "7270": {
+      "code": "7270",
+      "description": "TURBINE ENGINE BYPASS SECTION",
+      "category": "ENGINE",
+      "subcategory": "BYPASS"
+    },
+    "7297": {
+      "code": "7297",
+      "description": "TURBINE ENGINE SYSTEM WIRING",
+      "category": "ENGINE",
+      "subcategory": "WIRING"
+    },
+    "7300": {
+      "code": "7300",
+      "description": "ENGINE FUEL AND CONTROL",
+      "category": "FUEL",
+      "subcategory": "GENERAL"
+    },
+    "7310": {
+      "code": "7310",
+      "description": "ENGINE FUEL DISTRIBUTION",
+      "category": "FUEL",
+      "subcategory": "DISTRIBUTION"
+    },
+    "7311": {
+      "code": "7311",
+      "description": "ENGINE FUEL/OIL COOLER",
+      "category": "FUEL",
+      "subcategory": "COOLER"
+    },
+    "7312": {
+      "code": "7312",
+      "description": "FUEL HEATER",
+      "category": "FUEL",
+      "subcategory": "HEATER"
+    },
+    "7313": {
+      "code": "7313",
+      "description": "FUEL INJECTOR NOZZLE",
+      "category": "FUEL",
+      "subcategory": "INJECTOR"
+    },
+    "7314": {
+      "code": "7314",
+      "description": "ENGINE FUEL PUMP",
+      "category": "FUEL",
+      "subcategory": "PUMP"
+    },
+    "7320": {
+      "code": "7320",
+      "description": "FUEL CONTROLLING SYSTEM",
+      "category": "FUEL",
+      "subcategory": "CONTROL"
+    },
+    "7321": {
+      "code": "7321",
+      "description": "FUEL CONTROL/TURBINE ENGINES",
+      "category": "FUEL",
+      "subcategory": "CONTROL_TURBINE"
+    },
+    "7322": {
+      "code": "7322",
+      "description": "FUEL CONTROL/RECIPROCATING ENGINES",
+      "category": "FUEL",
+      "subcategory": "CONTROL_RECIPROCATING"
+    },
+    "7323": {
+      "code": "7323",
+      "description": "TURBINE GOVERNOR",
+      "category": "FUEL",
+      "subcategory": "GOVERNOR"
+    },
+    "7324": {
+      "code": "7324",
+      "description": "FUEL DIVIDER",
+      "category": "FUEL",
+      "subcategory": "DIVIDER"
+    },
+    "7330": {
+      "code": "7330",
+      "description": "ENGINE FUEL INDICATING SYSTEM",
+      "category": "FUEL",
+      "subcategory": "INDICATING"
+    },
+    "7331": {
+      "code": "7331",
+      "description": "FUEL FLOW INDICATING",
+      "category": "FUEL",
+      "subcategory": "FLOW_INDICATING"
+    },
+    "7332": {
+      "code": "7332",
+      "description": "FUEL PRESSURE INDICATING",
+      "category": "FUEL",
+      "subcategory": "PRESSURE_INDICATING"
+    },
+    "7333": {
+      "code": "7333",
+      "description": "FUEL FLOW SENSOR",
+      "category": "FUEL",
+      "subcategory": "FLOW_SENSOR"
+    },
+    "7334": {
+      "code": "7334",
+      "description": "FUEL PRESSURE SENSOR",
+      "category": "FUEL",
+      "subcategory": "PRESSURE_SENSOR"
+    },
+    "7397": {
+      "code": "7397",
+      "description": "ENGINE FUEL SYSTEM WIRING",
+      "category": "FUEL",
+      "subcategory": "WIRING"
+    }
+  },
+  "metadata": {
+    "source": "JASC_Code.pdf",
+    "page": 12,
+    "standard": "JASC (Joint Aircraft System/Component Code)",
+    "version": "1.0",
+    "last_updated": "2026-03-07"
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Degradation Prediction API",
+    "version": "1.0.0",
+    "description": "API for generating aircraft degradation scores and RUL predictions using ML models"
+  },
+  "paths": {
+    "/degradation-prediction": {
+      "post": {
+        "summary": "Generate degradation prediction",
+        "description": "Uses XGBoost ML model to predict aircraft degradation score (0-100%) and remaining useful life (RUL) in cycles",
+        "operationId": "generateDegradationPrediction",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "aircraft_registration": {
+                    "type": "string",
+                    "description": "Aircraft registration number (e.g., VT-AAF)"
+                  }
+                },
+                "required": ["aircraft_registration"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Prediction generated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "aircraft_registration": {
+                      "type": "string"
+                    },
+                    "prediction_timestamp": {
+                      "type": "string"
+                    },
+                    "degradation_score": {
+                      "type": "number",
+                      "description": "Degradation score (0-100)"
+                    },
+                    "degradation_score_pct": {
+                      "type": "string",
+                      "description": "Degradation score as percentage string"
+                    },
+                    "confidence_score": {
+                      "type": "number",
+                      "description": "Model confidence (0-1)"
+                    },
+                    "rul_estimate_cycles": {
+                      "type": "integer",
+                      "description": "Remaining useful life in flight cycles"
+                    },
+                    "max_rul_cycles": {
+                      "type": "integer",
+                      "description": "Maximum RUL cycles"
+                    },
+                    "current_cycle": {
+                      "type": "integer",
+                      "description": "Current flight cycle"
+                    },
+                    "total_cycles": {
+                      "type": "integer",
+                      "description": "Total flight cycles"
+                    },
+                    "model_version": {
+                      "type": "string"
+                    },
+                    "model_type": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

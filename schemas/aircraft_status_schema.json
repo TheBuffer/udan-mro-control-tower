@@ -1,0 +1,157 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Aircraft Status API",
+    "version": "1.0.0",
+    "description": "API for retrieving comprehensive aircraft status including health, predictions, risk scores, and engine information"
+  },
+  "paths": {
+    "/aircraft-status": {
+      "get": {
+        "summary": "Get comprehensive aircraft status",
+        "description": "Retrieve complete status including health data, degradation predictions, risk assessment, and engine mapping",
+        "operationId": "getAircraftStatus",
+        "parameters": [
+          {
+            "name": "aircraft_registration",
+            "in": "query",
+            "description": "Aircraft registration number (e.g., VT-AAF)",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Aircraft status retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "aircraft_registration": {
+                      "type": "string",
+                      "description": "Aircraft registration number"
+                    },
+                    "status": {
+                      "type": "string",
+                      "description": "Status of the query (ACTIVE, NO_DATA, NOT_FOUND)"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "Status message if no data found"
+                    },
+                    "health": {
+                      "type": "object",
+                      "description": "Health data from UdanMRO-AircraftHealth table",
+                      "properties": {
+                        "total_cycles": {
+                          "type": "integer",
+                          "description": "Total flight cycles"
+                        },
+                        "total_flight_hours": {
+                          "type": "number",
+                          "description": "Total flight hours"
+                        },
+                        "current_airport": {
+                          "type": "string",
+                          "description": "Current airport location"
+                        },
+                        "health_status": {
+                          "type": "string",
+                          "description": "Overall health status"
+                        },
+                        "data_timestamp": {
+                          "type": "string",
+                          "description": "Timestamp of health data"
+                        },
+                        "s3_data_location": {
+                          "type": "string",
+                          "description": "S3 path to detailed health data"
+                        }
+                      }
+                    },
+                    "prediction": {
+                      "type": "object",
+                      "description": "Degradation prediction from DegradationPredictions table",
+                      "properties": {
+                        "degradation_score": {
+                          "type": "number",
+                          "description": "Degradation score (0-100)"
+                        },
+                        "degradation_score_pct": {
+                          "type": "string",
+                          "description": "Degradation score as percentage string"
+                        },
+                        "rul_estimate_cycles": {
+                          "type": "integer",
+                          "description": "Remaining useful life in cycles"
+                        },
+                        "max_rul_cycles": {
+                          "type": "integer",
+                          "description": "Maximum RUL cycles"
+                        },
+                        "confidence_score": {
+                          "type": "number",
+                          "description": "Model confidence (0-1)"
+                        },
+                        "model_type": {
+                          "type": "string",
+                          "description": "ML model type used"
+                        },
+                        "prediction_timestamp": {
+                          "type": "string",
+                          "description": "Timestamp of prediction"
+                        }
+                      }
+                    },
+                    "risk": {
+                      "type": "object",
+                      "description": "Risk assessment from UdanMRO-RiskScores table",
+                      "properties": {
+                        "risk_score": {
+                          "type": "number",
+                          "description": "Risk score (0-100)"
+                        },
+                        "risk_level": {
+                          "type": "string",
+                          "description": "Risk level (LOW, MEDIUM, HIGH)"
+                        },
+                        "risk_factors": {
+                          "type": "array",
+                          "description": "List of risk factors",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "engines": {
+                      "type": "object",
+                      "description": "Engine mapping information",
+                      "properties": {
+                        "engine_1_serial": {
+                          "type": "string",
+                          "description": "Engine 1 serial number"
+                        },
+                        "engine_2_serial": {
+                          "type": "string",
+                          "description": "Engine 2 serial number"
+                        },
+                        "engine_model": {
+                          "type": "string",
+                          "description": "Engine model"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

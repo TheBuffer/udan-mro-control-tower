@@ -1,0 +1,91 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Dispatch Advisor API",
+    "version": "1.0.0",
+    "description": "API for generating dispatch recommendations based on aircraft risk"
+  },
+  "paths": {
+    "/dispatch-advisor": {
+      "post": {
+        "summary": "Get dispatch recommendation",
+        "description": "Generate dispatch recommendation based on aircraft condition and destination",
+        "operationId": "getDispatchRecommendation",
+        "parameters": [
+          {
+            "name": "aircraft_registration",
+            "in": "query",
+            "description": "Aircraft registration number (e.g., VT-FXP)",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "destination_airport",
+            "in": "query",
+            "description": "Destination airport code (e.g., DEL, BOM, BLR)",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Dispatch recommendation generated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "aircraft_registration": {
+                      "type": "string",
+                      "description": "Aircraft registration number"
+                    },
+                    "destination_airport": {
+                      "type": "string",
+                      "description": "Destination airport code"
+                    },
+                    "recommendation": {
+                      "type": "string",
+                      "description": "Dispatch recommendation (DISPATCH, DISPATCH_WITH_MONITORING, NO_DISPATCH, INSUFFICIENT_DATA)",
+                      "enum": ["DISPATCH", "DISPATCH_WITH_MONITORING", "NO_DISPATCH", "INSUFFICIENT_DATA"]
+                    },
+                    "risk_score": {
+                      "type": "number",
+                      "description": "Current risk score (0-100)"
+                    },
+                    "risk_level": {
+                      "type": "string",
+                      "description": "Risk severity level (LOW, MEDIUM, HIGH)"
+                    },
+                    "reasoning": {
+                      "type": "array",
+                      "description": "List of reasons for the recommendation",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "predicted_rul_cycles": {
+                      "type": "number",
+                      "description": "Predicted remaining useful life in cycles"
+                    },
+                    "confidence_score": {
+                      "type": "number",
+                      "description": "Prediction confidence (0-1)"
+                    },
+                    "advisory": {
+                      "type": "string",
+                      "description": "Advisory statement about automated recommendations"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

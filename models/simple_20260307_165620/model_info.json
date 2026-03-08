@@ -1,0 +1,51 @@
+{
+  "model_version": "simple_20260307_165620",
+  "training_date": "2026-03-07T16:56:20.057789",
+  "feature_names": [
+    "time_cycles",
+    "op_setting_1",
+    "op_setting_2",
+    "op_setting_3",
+    "sensor_2",
+    "sensor_3",
+    "sensor_4",
+    "sensor_7",
+    "sensor_8",
+    "sensor_9",
+    "sensor_11",
+    "sensor_12",
+    "sensor_13",
+    "sensor_14",
+    "sensor_15",
+    "sensor_17",
+    "sensor_20",
+    "sensor_21"
+  ],
+  "model_type": "XGBRegressor",
+  "target": "degradation_score",
+  "target_range": [
+    0,
+    100
+  ],
+  "target_unit": "percentage",
+  "datasets_used": [
+    "FD001",
+    "FD002",
+    "FD003",
+    "FD004"
+  ],
+  "total_engines": 709,
+  "train_engines": 496,
+  "test_engines": 213,
+  "train_samples": 111227,
+  "test_samples": 49132,
+  "metrics": {
+    "train_rmse": 6.341630307603139,
+    "train_mae": 4.643958200994836,
+    "train_r2": 0.9517396442306261,
+    "test_rmse": 7.015303325949035,
+    "test_mae": 5.0945674677464226,
+    "test_r2": 0.9409416965347693
+  },
+  "rul_calculation": "RUL = max_cycles * (1 - degradation_score/100)"
+}

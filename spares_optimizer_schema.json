@@ -1,0 +1,49 @@
+﻿{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Spares Optimizer API",
+    "version": "1.0.0",
+    "description": "Recommend spare parts positioning"
+  },
+  "paths": {
+    "/spares-optimizer": {
+      "get": {
+        "summary": "Get spares recommendations",
+        "description": "Generate spare parts positioning recommendations based on predictive forecasts",
+        "operationId": "getSparesRecommendations",
+        "parameters": [
+          {
+            "name": "airport_code",
+            "in": "query",
+            "description": "Filter recommendations for specific airport",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "component_type",
+            "in": "query",
+            "description": "Filter by component type (e.g., engine, landing_gear)",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

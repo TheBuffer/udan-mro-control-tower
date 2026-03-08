@@ -1,0 +1,11 @@
+{
+  "parameters": [
+    {
+      "name": "aircraft_registration",
+      "value": "VT-FXP"
+    }
+  ],
+  "actionGroup": "test",
+  "apiPath": "/aircraft-status",
+  "httpMethod": "GET"
+}

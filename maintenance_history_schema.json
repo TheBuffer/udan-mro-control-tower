@@ -1,0 +1,59 @@
+﻿{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Maintenance History API",
+    "version": "1.0.0",
+    "description": "Query historical maintenance events"
+  },
+  "paths": {
+    "/maintenance-history": {
+      "get": {
+        "summary": "Get maintenance history",
+        "description": "Retrieve historical maintenance events for an aircraft",
+        "operationId": "getMaintenanceHistory",
+        "parameters": [
+          {
+            "name": "aircraft_registration",
+            "in": "query",
+            "description": "Aircraft registration number",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "days_back",
+            "in": "query",
+            "description": "Number of days to look back",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "90"
+            }
+          },
+          {
+            "name": "event_type",
+            "in": "query",
+            "description": "Filter by event type (inspection, replacement, defect)",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

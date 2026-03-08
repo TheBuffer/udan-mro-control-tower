@@ -1,0 +1,1 @@
+{"messageVersion": "1.0", "response": {"actionGroup": "AircraftStatusGroup", "apiPath": "/aircraft-status", "httpMethod": "GET", "httpStatusCode": 200, "responseBody": {"application/json": {"body": "{\"aircraft_registration\": \"VT-KKJ\", \"status\": \"NOT_FOUND\"}"}}}}

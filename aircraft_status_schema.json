@@ -1,0 +1,60 @@
+﻿{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Aircraft Status API",
+    "version": "1.0.0",
+    "description": "Retrieve aircraft status including risk scores and predictions"
+  },
+  "paths": {
+    "/aircraft-status": {
+      "get": {
+        "summary": "Get aircraft status",
+        "description": "Retrieve current aircraft status including risk scores, health data, and predictive maintenance forecasts",
+        "operationId": "getAircraftStatus",
+        "parameters": [
+          {
+            "name": "aircraft_registration",
+            "in": "query",
+            "description": "Aircraft registration number (e.g., VT-FXP)",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "include_prediction",
+            "in": "query",
+            "description": "Include predictive maintenance forecast",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "true"
+            }
+          },
+          {
+            "name": "include_health",
+            "in": "query",
+            "description": "Include health data summary",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "true"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
